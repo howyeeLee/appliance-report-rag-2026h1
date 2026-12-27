@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+.venv/
+*.pyc
+cache/
+pdfs/*.pdf
+lookup.js
+library.js
+评测/逐题结果.json

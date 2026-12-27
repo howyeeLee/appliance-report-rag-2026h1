@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家电行业半年报问答 · 2026 H1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e39;background:#f3f6f6;font:15px/1.7 'Microsoft YaHei',system-ui,sans-serif}main,header>div{width:min(1220px,92vw);margin:auto}header{background:#103844;color:white;border-bottom:4px solid #3eaa97}header>div,.between,form{display:flex;align-items:center;justify-content:space-between;gap:14px}header>div{padding:18px 0}header b{font-size:17px;letter-spacing:1px}header span{font:13px Consolas,monospace;letter-spacing:1px;color:#c8e7e2}h1{margin:25px 0 0;font-size:30px;letter-spacing:1px}p{margin:6px 0}#stats,small,.note,footer{color:#536b75;font-size:14px}form{padding:6px;border:1px solid #91b2b2;border-radius:8px;background:white;margin:18px 0 10px}input,button,select{font:inherit;color:inherit;border:0}input{width:100%;padding:5px 12px;font-size:17px;min-width:0;outline:none}form:focus-within{outline:2px solid #128776}button,select{cursor:pointer}button{white-space:nowrap;border-radius:5px;background:#0d7267;color:#fff;padding:8px 26px}button:hover{background:#095850}select{padding:6px 10px;background:transparent;border:1px solid #bdcfce;border-radius:5px;max-width:100%;text-overflow:ellipsis}#samples{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#samples button{background:transparent;border:1px solid #c6d6d5;padding:4px 12px;color:#176359}#samples button:hover{background:#e2edeb}.paper{background:white;border:1px solid #d9e3e5;border-radius:9px;padding:21px 25px;min-width:0}section{margin:22px 0;display:grid;grid-template-columns:1.07fr 1fr;gap:20px;align-items:start}h2{margin:0;font-size:17px}h3{font-size:14px;margin:0;color:#1d7269}.between{border-bottom:1px solid #e1e8e8;padding-bottom:14px;margin-bottom:15px}.answer{font-weight:600;font-size:19px;line-height:1.85}a{color:#087466;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}.note{border-left:3px solid #ce9f50;background:#fcf8ef;padding:10px 14px;margin:16px 0 5px}.row{padding:12px 0;border-bottom:1px solid #e5ebea}summary{cursor:pointer;font-weight:600;color:#1f4854}summary small{display:block;margin-left:22px;font-size:13px;font-weight:400}details{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e5ebea}details[open] summary{color:#0d7267}pre{white-space:pre-wrap;word-break:break-word;max-height:270px;overflow:auto;padding:13px 14px;background:#f2f6f6;border-radius:5px;font:14px/1.85 'Microsoft YaHei',sans-serif}details a{font-size:14px}aside{margin-top:16px}footer{margin:0 0 30px}#tag{color:#0d7267}#alert{padding:15px 0;color:#824718}
+@media(max-width:820px){section{grid-template-columns:1fr}.paper{padding:16px}header span{font-size:11px}h1{font-size:24px}form{gap:3px}input{font-size:15px}button{padding:7px 14px}#samples{gap:6px}select{width:100%}.answer{font-size:17px}header b{font-size:14px}}
+</style></head>
+<body><header><div><b>家电行业研究</b><span>2026 H1　/　中期报告</span></div></header>
+<main><h1>家电上市公司半年报问答</h1><p id="stats">正在加载本地索引…</p>
+<form id="search"><input id="query" aria-label="输入财报问题" placeholder="输入公司名和问题，或用“13 家”比较整个样本" maxlength="280"><button>查询</button></form>
+<div id="samples"><small>试一试</small><button data-i="0">美的海外收入</button><button data-i="8">厨电营收对比</button><button data-i="7">由盈转亏</button><button data-i="9">以旧换新</button><select aria-label="选择评测问题" id="examples"><option value="">全部 10 道评测题</option></select></div>
+<div id="alert" hidden></div><section aria-live="polite">
+<article class="paper"><div class="between"><h2>回答</h2><small id="tag"></small></div><div id="result"></div></article>
+<article class="paper"><div class="between"><h2>证据与出处</h2><small id="num"></small></div><div id="refs"></div></article>
+</section>
+<footer>金额单位为人民币亿元。页码按 PDF 文件顺序计数。原文摘录用于定位证据，财务指标按披露口径比较。<br>支持营业收入、归母净利润、经营现金流、部分地区收入表及报告原文检索。其他指标请打开原表核对。</footer>
+</main>
+<script src="questions.js"></script><script src="library.js"></script><script src="lookup.js"></script><script src="engine.js"></script>
+<script>
+const $=s=>document.getElementById(s);
+const node=(p,t,v='',cl='')=>{const o=document.createElement(t);p.appendChild(o);o.textContent=v;o.className=cl;return o};
+function cite(p,s){
+ for(const part of s.split(/(\[\d+\])/)){
+   if(!/^\[\d+\]$/.test(part)){p.appendChild(document.createTextNode(part));continue}
+   const link=node(p,'a',part);const id='source'+part.slice(1,-1);link.href='#'+id;
+   link.onclick=()=>{$(id).open=true};
+ }
+}
+function show(i){
+ if(Number.isInteger(i))$('query').value=questions[i];
+ const a=engine.ask($('query').value),res=$('result'),source=$('refs');
+ res.replaceChildren();source.replaceChildren();
+ $('tag').textContent=a.type||'查询范围';$('num').textContent=a.cites.length+' 个来源块';
+ cite(node(res,'div','','answer'),a.text);
+ if(a.note)node(res,'p',a.note,'note');
+ for(const line of a.lines||[])cite(node(res,'div','','row'),line);
+ a.cites.forEach((c,k)=>{
+  const ref=library.refs.find(f=>f.name===c.co);
+  const d=node(source,'details');d.open=k===0;d.id='source'+(k+1);
+  const title=node(d,'summary','['+(k+1)+'] '+c.co+'　'+c.sec+' · 第 '+c.p+' 页');
+  node(title,'small',c.id+'　'+c.kind+'　BM25 '+c.bm25.toFixed(2)+'　余弦 '+c.cos.toFixed(2));
+  node(d,'pre',c.text);
+  const link=node(d,'a','查看半年报第 '+c.p+' 页 ↗'); link.target='_blank';link.rel='noopener';link.href='pdfs/'+ref.file+'#page='+c.p;
+  node(d,'span','　');const ext=node(d,'a','巨潮原文 ↗');ext.target='_blank';ext.rel='noopener';ext.href=ref.url.replace('http:','https:')+'#page='+c.p;
+ });
+ if(!a.cites.length)node(source,'small','没有可引用的匹配块。');
+}
+$('search').onsubmit=e=>{e.preventDefault();show()};
+if(!globalThis.library||!globalThis.lookup){
+ $('alert').hidden=false;$('alert').textContent='未找到索引。请按 README 运行 python build.py --download，完成后刷新。';$('stats').textContent='等待构建索引';
+}else{
+ $('stats').textContent=library.refs.length+' 家公司　 /　'+library.pages.toLocaleString('en-US')+' 页　 /　'+library.chunks.length.toLocaleString('en-US')+' 个检索块　 ·　BM25 与 128 维潜在语义向量联合检索';
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+ questions.forEach((q,i)=>node($('examples'),'option',(i+1)+'　'+q).value=i);
+ $('examples').onchange=e=>{if(e.target.value!=='')show(+e.target.value);e.target.value=''};
+ show(8);
+}
+</script></body></html>

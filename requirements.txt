@@ -1,0 +1,4 @@
+pdfplumber==0.11.9
+pypdfium2>=4.30
+numpy>=2.0,<3
+scikit-learn>=1.5,<2
